@@ -14,6 +14,7 @@ local linters = new Mapping {
       "openapi/**",
       "package-lock.json",
       "mise.lock",
+      ".mise/**",
       "**/dist/**",
       "**/node_modules/**",
     )
