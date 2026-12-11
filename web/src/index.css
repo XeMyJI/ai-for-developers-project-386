@@ -1,0 +1,346 @@
+:root {
+  color: #1d2433;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(120deg, #e7eefc 0%, #f7f4ef 48%, #f8efe6 100%);
+  line-height: 1.45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 32px;
+  background: rgba(255, 255, 255, 0.86);
+  border-bottom: 1px solid #eceff5;
+}
+
+.brand,
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  text-decoration: none;
+}
+
+.brand {
+  font-weight: 700;
+}
+
+.brand-mark {
+  width: 22px;
+  height: 22px;
+  color: #f27a1a;
+  display: inline-flex;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #526075;
+}
+
+.nav a.active {
+  color: #1d2433;
+  font-weight: 650;
+}
+
+main {
+  width: min(1120px, calc(100% - 40px));
+  margin: 28px auto 48px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 28px;
+  align-items: center;
+  min-height: 420px;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #fff;
+  color: #6b728d;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 56px;
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  margin: 0 0 12px;
+}
+
+.lead,
+.muted {
+  color: #667089;
+}
+
+.button,
+button.button,
+a.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 18px;
+  background: #f27a1a;
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #eceff4;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 10px 30px rgba(40, 54, 90, 0.04);
+}
+
+.features ul {
+  margin: 0;
+  padding-left: 18px;
+  color: #3d4860;
+}
+
+.stack {
+  display: grid;
+  gap: 16px;
+}
+
+.host {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.host > div {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.host span,
+.badge {
+  color: #6d7890;
+  font-size: 14px;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+}
+
+.type-grid,
+.admin-grid,
+.schedule {
+  display: grid;
+  gap: 16px;
+}
+
+.type-grid,
+.admin-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.type-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  text-decoration: none;
+}
+
+.type-card p,
+.plain p {
+  margin: 6px 0 0;
+  color: #667089;
+}
+
+.badge {
+  align-self: flex-start;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #f4f6fb;
+}
+
+.schedule {
+  grid-template-columns: 0.85fr 1.1fr 0.9fr;
+  align-items: start;
+}
+
+.choice {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f6f8fc;
+}
+
+.choice span {
+  display: block;
+  color: #6d7890;
+  font-size: 13px;
+}
+
+.calendar-head,
+.actions,
+.weekdays,
+.days {
+  display: flex;
+}
+
+.calendar-head,
+.actions {
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.calendar-head button,
+.actions a,
+.slots li button,
+.days button {
+  border: 1px solid #e6eaf2;
+  background: #fff;
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.month {
+  margin: 0 0 10px;
+  text-transform: capitalize;
+  color: #526075;
+}
+
+.weekdays,
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  text-align: center;
+}
+
+.weekdays {
+  color: #8b93a7;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.days button.selected,
+.slots button.selected {
+  outline: 2px solid #f27a1a;
+}
+
+.days button:disabled {
+  color: #c5cad6;
+  cursor: default;
+}
+
+.slots ul,
+.plain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.plain li {
+  display: grid;
+  gap: 2px;
+}
+.plain span {
+  color: #667089;
+}
+
+.slots li button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.slots li button:disabled {
+  background: #f7f8fb;
+  color: #98a0b3;
+}
+
+.form,
+.confirm {
+  display: grid;
+  gap: 12px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  color: #526075;
+}
+
+input,
+textarea {
+  border: 1px solid #e1e6f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.error {
+  color: #b42318;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .type-grid,
+  .admin-grid,
+  .schedule {
+    grid-template-columns: 1fr;
+  }
+  h1 {
+    font-size: 40px;
+  }
+  main {
+    width: min(1120px, calc(100% - 24px));
+  }
+}

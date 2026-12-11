@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": [
+    "web/src/client/**",
+    "openapi/**",
+    "package-lock.json",
+    "mise.lock",
+    ".mise/**",
+    ".github/workflows/hexlet-check.yml"
+  ]
+}

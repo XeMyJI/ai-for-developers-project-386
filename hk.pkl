@@ -1,0 +1,46 @@
+amends "hk://Config.pkl"
+
+local linters = new Mapping {
+  ["oxlint"] {
+    glob = List("**/*.js", "**/*.mjs", "**/*.cjs", "**/*.ts", "**/*.tsx", "**/*.jsx")
+    exclude = List("web/src/client/**", "openapi/**", "**/dist/**", "**/node_modules/**")
+    check = "npm exec -- oxlint --config .oxlintrc.json {{files}}"
+    fix = "npm exec -- oxlint --config .oxlintrc.json --fix {{files}}"
+  }
+  ["oxfmt"] {
+    glob = List("**/*.js", "**/*.mjs", "**/*.cjs", "**/*.ts", "**/*.tsx", "**/*.jsx", "**/*.json", "**/*.css", "**/*.md")
+    exclude = List(
+      "web/src/client/**",
+      "openapi/**",
+      "package-lock.json",
+      "mise.lock",
+      "**/dist/**",
+      "**/node_modules/**",
+    )
+    check = "npm exec -- oxfmt --check {{files}}"
+    fix = "npm exec -- oxfmt {{files}}"
+  }
+}
+
+hooks {
+  ["pre-commit"] {
+    fix = true
+    steps {
+      ...linters
+    }
+  }
+  ["commit-msg"] {
+    steps {
+      ["commitlint"] {
+        check = "commitlint --edit {{commit_msg_file}}"
+      }
+    }
+  }
+  ["check"] {
+    steps = linters
+  }
+  ["fix"] {
+    fix = true
+    steps = linters
+  }
+}

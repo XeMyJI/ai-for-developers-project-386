@@ -1,0 +1,37 @@
+min_version = "2026.12.4"
+
+[tools]
+node = "22.24.0"
+hk = "2.16.0"
+jactionlint = "2.7.1"
+betterleaks = "1.10.1"
+"npm:@commitlint/cli" = "21.3.0"
+"npm:@commitlint/config-conventional" = "21.3.0"
+
+[tasks.setup]
+description = "Поставить git-хуки"
+run = "hk install"
+
+[tasks.dev]
+description = "API на порту 3000 и интерфейс на порту 5173"
+run = "npm run dev"
+
+[tasks.test]
+description = "Тесты сервера"
+run = "npm test"
+
+[tasks.lint]
+description = "Линтер и проверка форматирования"
+run = ["npm run lint", "npm run format:check"]
+
+[tasks.check]
+description = "Все проверки, та же команда, что в GitHub Actions"
+run = [
+  "npm run check",
+  "jactionlint --shellcheck= .github/workflows/check.yml",
+  "betterleaks dir .",
+]
+
+[tasks.fix]
+description = "Автоисправления линтера и формата"
+run = ["npm exec -- oxlint --config .oxlintrc.json --fix .", "npm run format"]

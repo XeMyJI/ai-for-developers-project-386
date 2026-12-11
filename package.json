@@ -1,0 +1,34 @@
+{
+  "name": "calendar",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "spec",
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "spec": "npm run compile -w spec",
+    "sdk": "npm run sdk -w web",
+    "generate": "npm run spec && npm run sdk",
+    "dev": "concurrently -n server,web -c blue,magenta \"npm run dev -w server\" \"npm run dev -w web\"",
+    "test": "npm run test -w server",
+    "lint": "oxlint --config .oxlintrc.json .",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w web",
+    "build": "npm run generate && npm run build -w web && npm run typecheck -w server",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm run build -w web && npm test",
+    "start": "npm run start -w server"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "concurrently": "^9.2.1",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0"
+  },
+  "overrides": {
+    "typescript": "6.0.3"
+  }
+}
