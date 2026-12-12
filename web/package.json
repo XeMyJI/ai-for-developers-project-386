@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b --pretty false",
     "preview": "vite preview",
-    "sdk": "openapi-ts"
+    "sdk": "openapi-ts",
+    "test": "tsx --tsconfig tsconfig.tsx.json --test src/pages/Home.test.tsx"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -21,6 +22,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "tsx": "^4.21.0",
     "typescript": "6.0.3",
     "vite": "^8.4.0"
   }

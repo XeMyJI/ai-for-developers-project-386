@@ -35,10 +35,10 @@ export function BookPage() {
           <HostAvatar />
           <div>
             <strong>{host?.name ?? "Tota"}</strong>
-            <span>{host?.role ?? "Host"}</span>
+            <span>{host?.description ?? "Принимает записи на звонок"}</span>
           </div>
         </div>
-        <h1>Выберите тип события</h1>
+        <h1>Выберите тип встречи</h1>
         <p className="muted">
           Нажмите на карточку, чтобы открыть календарь и выбрать удобный слот.
         </p>

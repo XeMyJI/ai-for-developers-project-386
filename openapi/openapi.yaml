@@ -296,16 +296,17 @@ components:
       type: object
       required:
         - name
-        - role
+        - description
       properties:
         name:
           type: string
           enum:
             - Tota
-        role:
+        description:
           type: string
           enum:
-            - Host
+            - Принимает записи на звонок
+          description: Текст владельца рядом с его именем.
     MeetingType:
       type: object
       required:

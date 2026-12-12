@@ -165,7 +165,7 @@ export function createStore(now: () => Date = () => new Date()) {
 
   return {
     getHost() {
-      return { name: "Tota" as const, role: "Host" as const };
+      return { name: "Tota" as const, description: "Принимает записи на звонок" as const };
     },
     getSchedule() {
       const window = windowFor(now());
@@ -255,12 +255,12 @@ export function createStore(now: () => Date = () => new Date()) {
 export function seed(store: Store) {
   store.createMeetingType({
     name: "Встреча 15 минут",
-    description: "Короткий тип события для быстрого слота.",
+    description: "Короткий тип встречи для быстрого слота.",
     durationMinutes: 15,
   });
   store.createMeetingType({
     name: "Встреча 30 минут",
-    description: "Базовый тип события для бронирования.",
+    description: "Базовый тип встречи для записи.",
     durationMinutes: 30,
   });
 }

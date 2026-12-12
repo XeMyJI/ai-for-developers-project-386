@@ -12,7 +12,7 @@
     "sdk": "npm run sdk -w web",
     "generate": "npm run spec && npm run sdk",
     "dev": "concurrently -n server,web -c blue,magenta \"npm run dev -w server\" \"npm run dev -w web\"",
-    "test": "npm run test -w server",
+    "test": "npm run test -w server && npm run test -w web",
     "lint": "oxlint --config .oxlintrc.json .",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",

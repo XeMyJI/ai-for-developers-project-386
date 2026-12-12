@@ -17,7 +17,7 @@ description = "API на порту 3000 и интерфейс на порту 51
 run = "npm run dev"
 
 [tasks.test]
-description = "Тесты сервера"
+description = "Тесты сервера и главной страницы"
 run = "npm test"
 
 [tasks.lint]
