@@ -26,7 +26,7 @@ describe("контракт календаря", () => {
   it("отдаёт владельца и окно расписания", async () => {
     const { app } = setup();
     const host = await bodyOf(await app.request("/host"));
-    assert.deepEqual(host, { name: "Tota", role: "Host" });
+    assert.deepEqual(host, { name: "Tota", description: "Принимает записи на звонок" });
 
     const schedule = await bodyOf(await app.request("/schedule"));
     assert.equal(schedule.timeZone, "Europe/Moscow");

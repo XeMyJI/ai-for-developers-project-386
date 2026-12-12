@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import {
   bookingsCreate,
+  getHost,
   getSchedule,
   meetingTypesRead,
   meetingTypesSlots,
 } from "../client/index.ts";
-import type { MeetingType, Schedule, Slot } from "../client/index.ts";
+import type { Host, MeetingType, Schedule, Slot } from "../client/index.ts";
 import { HostAvatar } from "../components/Layout.tsx";
 import {
   errorMessage,
@@ -21,6 +22,7 @@ const WEEKDAYS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
 
 export function SchedulePage() {
   const { meetingTypeId = "" } = useParams();
+  const [host, setHost] = useState<Host | null>(null);
   const [meetingType, setMeetingType] = useState<MeetingType | null>(null);
   const [schedule, setSchedule] = useState<Schedule | null>(null);
   const [visibleMonth, setVisibleMonth] = useState("");
@@ -34,8 +36,8 @@ export function SchedulePage() {
 
   useEffect(() => {
     let active = true;
-    Promise.all([meetingTypesRead({ path: { meetingTypeId } }), getSchedule()]).then(
-      ([typeResult, scheduleResult]) => {
+    Promise.all([meetingTypesRead({ path: { meetingTypeId } }), getSchedule(), getHost()]).then(
+      ([typeResult, scheduleResult, hostResult]) => {
         if (!active) {
           return;
         }
@@ -49,6 +51,9 @@ export function SchedulePage() {
         }
         setMeetingType(typeResult.data);
         setSchedule(scheduleResult.data);
+        if (hostResult.data) {
+          setHost(hostResult.data);
+        }
         setSelectedDate(scheduleResult.data.windowStart);
         setVisibleMonth(scheduleResult.data.windowStart);
       },
@@ -122,8 +127,8 @@ export function SchedulePage() {
           <div className="host">
             <HostAvatar />
             <div>
-              <strong>Tota</strong>
-              <span>Host</span>
+              <strong>{host?.name ?? "Tota"}</strong>
+              <span>{host?.description ?? "Принимает записи на звонок"}</span>
             </div>
           </div>
           <h2>

@@ -25,7 +25,9 @@ namespace Calendar;
 
 model Host {
   name: "Tota";
-  role: "Host";
+
+  /** Текст владельца рядом с его именем. */
+  description: "Принимает записи на звонок";
 }
 
 model Schedule {

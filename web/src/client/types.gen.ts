@@ -47,7 +47,10 @@ export type DaySlots = {
 
 export type Host = {
     name: 'Tota';
-    role: 'Host';
+    /**
+     * Текст владельца рядом с его именем.
+     */
+    description: 'Принимает записи на звонок';
 };
 
 export type MeetingType = {

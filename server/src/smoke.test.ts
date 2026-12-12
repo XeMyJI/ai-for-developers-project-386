@@ -31,7 +31,10 @@ describe("запуск приложения", () => {
     try {
       const response = await fetch(`http://127.0.0.1:${started.port}/host`);
       assert.equal(response.status, 200);
-      assert.deepEqual(await response.json(), { name: "Tota", role: "Host" });
+      assert.deepEqual(await response.json(), {
+        name: "Tota",
+        description: "Принимает записи на звонок",
+      });
     } finally {
       await closeServer(started.server);
     }
