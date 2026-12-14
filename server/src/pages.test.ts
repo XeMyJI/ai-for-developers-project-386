@@ -26,41 +26,33 @@ function assetPaths(html: string) {
   return [...html.matchAll(/\s(?:src|href)="(\/[^"]+)"/g)].map((match) => match[1]);
 }
 
-async function documentAndScripts(app: ReturnType<typeof createApp>, urlPath: string) {
+async function servedPage(app: ReturnType<typeof createApp>, urlPath: string) {
   const page = await app.request(urlPath);
   const html = await page.text();
+  const assets: string[] = [];
   const scripts: string[] = [];
   for (const assetPath of assetPaths(html)) {
-    if (!assetPath.endsWith(".js")) {
-      continue;
-    }
     const asset = await app.request(assetPath);
     assert.equal(asset.status, 200);
-    scripts.push(await asset.text());
+    const text = await asset.text();
+    assets.push(text);
+    if (assetPath.endsWith(".js")) {
+      scripts.push(text);
+    }
   }
   return {
     status: page.status,
     contentType: page.headers.get("content-type") ?? "",
     html,
     scripts,
+    text: [html, ...assets].join("\n"),
   };
-}
-
-async function servedText(app: ReturnType<typeof createApp>, urlPath: string) {
-  const page = await documentAndScripts(app, urlPath);
-  const assets: string[] = [];
-  for (const assetPath of assetPaths(page.html)) {
-    const asset = await app.request(assetPath);
-    assert.equal(asset.status, 200);
-    assets.push(await asset.text());
-  }
-  return [page.html, ...assets].join("\n");
 }
 
 describe("собранный календарь", () => {
   it("отдаёт главную со способом записаться", async () => {
     const app = calendarApp();
-    const page = await documentAndScripts(app, "/");
+    const page = await servedPage(app, "/");
 
     assert.equal(page.status, 200);
     assert.match(page.contentType, /text\/html/);
@@ -120,7 +112,7 @@ describe("собранный календарь", () => {
 
   it("не отдаёт адрес localhost в страницах и скриптах", async () => {
     const app = calendarApp();
-    const served = await servedText(app, "/");
-    assert.equal(served.includes("http://localhost:3000"), false);
+    const served = await servedPage(app, "/");
+    assert.equal(served.text.includes("http://localhost:3000"), false);
   });
 });
