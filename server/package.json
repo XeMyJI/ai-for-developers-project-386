@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node --watch src/index.ts",
     "start": "node src/index.ts",
-    "test": "tsx --test src/app.test.ts src/smoke.test.ts",
+    "test": "tsx --test src/app.test.ts src/smoke.test.ts src/pages.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

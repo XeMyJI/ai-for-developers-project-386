@@ -1,3 +1,5 @@
+import path from "node:path";
+import { serveStatic } from "@hono/node-server/serve-static";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import type { Store } from "./store.ts";
@@ -25,7 +27,7 @@ async function readJson(c: { req: { json: () => Promise<unknown> } }) {
   }
 }
 
-export function createApp(store: Store) {
+export function createApp(store: Store, interfaceDir?: string) {
   const app = new Hono();
   app.use("*", cors());
 
@@ -88,6 +90,11 @@ export function createApp(store: Store) {
     }
     return c.json(result.value, 201);
   });
+
+  if (interfaceDir) {
+    app.use("*", serveStatic({ root: interfaceDir }));
+    app.get("*", serveStatic({ path: path.join(interfaceDir, "index.html") }));
+  }
 
   return app;
 }

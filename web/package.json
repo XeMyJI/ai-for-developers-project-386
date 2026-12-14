@@ -9,7 +9,7 @@
     "typecheck": "tsc -b --pretty false",
     "preview": "vite preview",
     "sdk": "openapi-ts",
-    "test": "tsx --tsconfig tsconfig.tsx.json --test src/pages/Home.test.tsx"
+    "test": "tsx --tsconfig tsconfig.tsx.json --test src/pages/Home.test.tsx src/dev-server.test.ts"
   },
   "dependencies": {
     "react": "^19.3.1",
