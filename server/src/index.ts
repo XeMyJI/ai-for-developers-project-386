@@ -11,6 +11,6 @@ const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../w
 const app = createApp(store, existsSync(dist) ? dist : undefined);
 
 const port = Number(process.env.PORT ?? 3000);
-serve({ fetch: app.fetch, port }, () => {
+serve({ fetch: app.fetch, hostname: "0.0.0.0", port }, () => {
   console.log(`Календарь слушает http://localhost:${port}`);
 });

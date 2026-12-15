@@ -1,0 +1,13 @@
+node_modules
+**/node_modules
+dist
+web/dist
+tsp-output
+.git
+.github
+.mise
+.cursor
+*.md
+*.local
+.env
+.env.*

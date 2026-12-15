@@ -92,7 +92,13 @@ export function createApp(store: Store, interfaceDir?: string) {
   });
 
   if (interfaceDir) {
-    app.use("*", serveStatic({ root: interfaceDir }));
+    app.use(
+      "*",
+      serveStatic({
+        root: interfaceDir,
+        rewriteRequestPath: (requestPath) => requestPath.replace(/^\/+/, ""),
+      }),
+    );
     app.get("*", serveStatic({ path: path.join(interfaceDir, "index.html") }));
   }
 
