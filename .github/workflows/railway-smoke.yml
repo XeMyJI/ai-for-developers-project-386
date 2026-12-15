@@ -1,6 +1,9 @@
 name: railway-smoke
 
-on: workflow_dispatch
+on:
+  push:
+    branches:
+      - spec/public-address
 
 jobs:
   smoke:
