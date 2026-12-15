@@ -1,0 +1,14 @@
+previews:
+  generation: off
+
+services:
+  - type: web
+    name: calendar
+    runtime: node
+    plan: 0.5c-512mb
+    numInstances: 1
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "22.24.0"
