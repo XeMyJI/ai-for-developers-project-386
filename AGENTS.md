@@ -3,9 +3,9 @@
 ## Команды
 
 - `mise run dev` — API на http://localhost:3000 и интерфейс на http://localhost:5173
-- `mise run test` — тесты сервера и главной страницы
+- `mise run test` — контрактные тесты и сквозной браузерный сценарий
 - `mise run lint` — oxlint и проверка форматирования oxfmt
-- `mise run check` — все проверки. GitHub Actions на каждый push вызывает эту же команду
+- `mise run check` — все проверки, включая повторную генерацию и сверку OpenAPI и SDK. GitHub Actions на каждый push вызывает эту же команду
 - `mise run setup` — поставить git-хуки hk
 
 Перед завершением изменений `mise run check` должен завершаться без ошибок.
@@ -22,6 +22,8 @@
 Сообщения в формате [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/): `type(scope): subject`.
 
 Типы: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `ci`. Проверку делает commitlint в хуке `commit-msg`. Правило линтера не отключают, чтобы провести изменение: исключение узкое, с причиной и решением человека.
+
+Коммит, который делает тикет, называет номер в теле: `Fixes #<номер>`, если тикет этим коммитом закрыт, и `Refs #<номер>`, если закрыта только часть. Связь уже опубликованного коммита записывают комментарием в тикете.
 
 ## Agent skills
 

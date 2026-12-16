@@ -1,0 +1,9 @@
+{
+  "bootstrap-sha": "640e5053b72f3561d8aa190202ed6268983dc32c",
+  "packages": {
+    ".": {
+      "release-type": "node",
+      "changelog-path": "CHANGELOG.md"
+    }
+  }
+}
