@@ -4,3 +4,6 @@ tsp-output
 *.local
 .DS_Store
 .railway
+/test-results/
+/playwright-report/
+/blob-report/

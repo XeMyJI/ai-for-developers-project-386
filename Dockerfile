@@ -2,6 +2,8 @@ FROM node:22.24.0-bookworm-slim
 
 WORKDIR /app
 
+ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+
 COPY package.json package-lock.json ./
 COPY spec/package.json spec/package.json
 COPY server/package.json server/package.json
