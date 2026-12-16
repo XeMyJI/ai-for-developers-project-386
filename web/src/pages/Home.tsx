@@ -7,7 +7,7 @@ export function HomePage() {
         <p className="eyebrow">Быстрая запись на звонок</p>
         <h1>Calendar</h1>
         <p className="lead">
-          Забронируйте встречу за минуту: выберите тип встречи и удобное время.
+          Запишитесь на встречу за минуту: выберите тип встречи и удобное время.
         </p>
         <Link className="button" to="/book">
           Записаться <span aria-hidden="true">→</span>

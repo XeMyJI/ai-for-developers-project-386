@@ -25,7 +25,7 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
 export const bookingsList = <ThrowOnError extends boolean = false>(options?: Options<BookingsListData, ThrowOnError>): RequestResult<BookingsListResponses, unknown, ThrowOnError> => (options?.client ?? client).get<BookingsListResponses, unknown, ThrowOnError>({ url: '/bookings', ...options });
 
 /**
- * Забронировать свободный слот.
+ * Создать запись на свободный слот.
  * Одно и то же время нельзя занять дважды, даже другим типом встречи.
  * Два одновременных запроса на пересекающиеся интервалы завершаются одним успехом и одним конфликтом.
  */
