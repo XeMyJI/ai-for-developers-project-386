@@ -3,6 +3,7 @@
   "ignorePatterns": [
     "web/src/client/**",
     "openapi/**",
+    "CHANGELOG.md",
     "package-lock.json",
     "mise.lock",
     ".mise/**",
