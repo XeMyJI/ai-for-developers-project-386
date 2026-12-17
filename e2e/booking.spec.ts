@@ -19,6 +19,7 @@ test("гость подтверждает запись и находит её в
   await page.getByRole("navigation").getByRole("link", { name: "Записаться" }).click();
   await page.getByRole("link", { name: /Встреча 15 минут/ }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Встреча 15 минут" })).toBeVisible();
+  await expect(page.getByText(/Часовой пояс: Europe\/Moscow/)).toBeVisible();
 
   if (today.slice(0, 7) !== tomorrow.slice(0, 7)) {
     await page.getByRole("button", { name: "Следующий месяц" }).click();

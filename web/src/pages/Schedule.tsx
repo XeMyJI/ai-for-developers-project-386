@@ -13,6 +13,7 @@ import {
   errorMessage,
   formatDay,
   formatSlot,
+  formatTimeZone,
   monthCells,
   monthTitle,
   shiftMonth,
@@ -200,6 +201,7 @@ export function SchedulePage() {
                 {meetingType.name}, {formatDay(selectedDate)},{" "}
                 {selectedSlot ? formatSlot(selectedSlot.start, selectedSlot.end) : ""}
               </p>
+              <p className="time-zone">Часовой пояс: {formatTimeZone(schedule.timeZone)}</p>
               <Link className="button" to="/book">
                 Записать ещё
               </Link>
@@ -211,6 +213,7 @@ export function SchedulePage() {
               <p>
                 {formatDay(selectedDate)}, {formatSlot(selectedSlot.start, selectedSlot.end)}
               </p>
+              <p className="time-zone">Часовой пояс: {formatTimeZone(schedule.timeZone)}</p>
               <label>
                 Заметка
                 <textarea
@@ -239,6 +242,7 @@ export function SchedulePage() {
           {step === "pick" ? (
             <>
               <h2>Статус слотов</h2>
+              <p className="time-zone">Часовой пояс: {formatTimeZone(schedule.timeZone)}</p>
               {error ? <p className="error">{error}</p> : null}
               <ul>
                 {slots.map((slot) => (
