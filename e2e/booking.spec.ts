@@ -95,6 +95,36 @@ test("гость подтверждает запись и находит её в
   await expect(saved).toContainText(slotLabel);
 
   await page.getByRole("navigation").getByRole("link", { name: "Админка" }).click();
+
+  const meetingForm = page.locator("form").filter({
+    has: page.getByRole("heading", { name: "Новый тип встречи" }),
+  });
+  const formContent = await meetingForm.evaluate((element) => {
+    const rect = element.getBoundingClientRect();
+    const style = getComputedStyle(element);
+    const borderLeft = Number.parseFloat(style.borderLeftWidth);
+    const borderRight = Number.parseFloat(style.borderRightWidth);
+    const paddingLeft = Number.parseFloat(style.paddingLeft);
+    const paddingRight = Number.parseFloat(style.paddingRight);
+    return {
+      x: rect.left + borderLeft + paddingLeft,
+      width: rect.width - borderLeft - borderRight - paddingLeft - paddingRight,
+    };
+  });
+  const createBox = await box(meetingForm.getByRole("button", { name: "Создать" }));
+  expect(createBox.width).toBeLessThan(formContent.width);
+  expect(Math.abs(createBox.x - formContent.x)).toBeLessThan(2);
+
+  for (const field of [
+    meetingForm.getByRole("textbox", { name: "Название" }),
+    meetingForm.getByRole("textbox", { name: "Описание" }),
+    meetingForm.getByRole("spinbutton", { name: "Длительность, минуты" }),
+  ]) {
+    const fieldBox = await box(field);
+    expect(Math.abs(fieldBox.width - formContent.width)).toBeLessThan(2);
+    expect(Math.abs(fieldBox.x - formContent.x)).toBeLessThan(2);
+  }
+
   const upcoming = page
     .locator("article")
     .filter({ has: page.getByRole("heading", { name: "Предстоящие записи" }) });

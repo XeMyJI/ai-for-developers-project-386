@@ -381,10 +381,8 @@ a.button {
 }
 
 .form .button {
-  border: 1px solid #1f2027;
-  border-radius: 10px;
-  background: #12141a;
-  color: #f4f4f5;
+  justify-self: start;
+  width: fit-content;
 }
 
 label {
