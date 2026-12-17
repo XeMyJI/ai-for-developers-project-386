@@ -342,6 +342,12 @@ a.button {
   color: #a2a3ad;
 }
 
+.time-zone {
+  margin: 0 0 12px;
+  color: #a2a3ad;
+  font-size: 14px;
+}
+
 .slots li button {
   width: 100%;
   aspect-ratio: 1;
