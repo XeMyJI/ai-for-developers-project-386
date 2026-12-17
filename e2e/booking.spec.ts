@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, test } from "@playwright/test";
 
 function moscowIso(offsetDays: number): string {
   const instant = new Date(Date.now() + offsetDays * 24 * 60 * 60 * 1000);
@@ -10,6 +10,26 @@ function moscowIso(offsetDays: number): string {
   }).format(instant);
 }
 
+async function box(locator: Locator) {
+  const value = await locator.boundingBox();
+  expect(value).not.toBeNull();
+  return value!;
+}
+
+async function frameIsGreen(locator: Locator) {
+  return locator.evaluate((element) => {
+    const style = getComputedStyle(element);
+    const paint = [
+      style.borderTopColor,
+      style.borderRightColor,
+      style.borderBottomColor,
+      style.borderLeftColor,
+      style.outlineColor,
+    ].join(" ");
+    return paint.replaceAll(/\s/g, "").includes("47,205,95");
+  });
+}
+
 test("гость подтверждает запись и находит её в админке", async ({ page }) => {
   const note = "Сквозной прогон";
   const today = moscowIso(0);
@@ -17,7 +37,11 @@ test("гость подтверждает запись и находит её в
 
   await page.goto("/");
   await page.getByRole("navigation").getByRole("link", { name: "Записаться" }).click();
-  await page.getByRole("link", { name: /Встреча 15 минут/ }).click();
+  const meetingType = page.getByRole("link", { name: /Встреча 15 минут/ });
+  expect(await frameIsGreen(meetingType)).toBe(false);
+  await meetingType.hover();
+  expect(await frameIsGreen(meetingType)).toBe(true);
+  await meetingType.click();
   await expect(page.getByRole("heading", { level: 1, name: "Встреча 15 минут" })).toBeVisible();
 
   if (today.slice(0, 7) !== tomorrow.slice(0, 7)) {
@@ -30,8 +54,33 @@ test("гость подтверждает запись и находит её в
   await page.getByRole("button", { name: String(Number(tomorrow.slice(-2))), exact: true }).click();
   await slotsLoaded;
 
+  const slotButtons = page.getByRole("button", { name: /Свободно|Занято/ });
+  const slotCount = await slotButtons.count();
+  expect(slotCount).toBeGreaterThanOrEqual(3);
+  for (let index = 0; index < slotCount; index += 1) {
+    const slot = slotButtons.nth(index);
+    const timeBox = await box(slot.locator(":scope > *", { hasText: /\d{2}:\d{2}/ }));
+    const statusBox = await box(slot.locator(":scope > *", { hasText: /Свободно|Занято/ }));
+    expect(timeBox.y + timeBox.height).toBeLessThanOrEqual(statusBox.y + 1);
+  }
+
+  const [first, second, third, fourth] = await Promise.all(
+    [0, 1, 2, 3].map((index) => box(slotButtons.nth(index))),
+  );
+  expect(Math.abs(first.y - second.y)).toBeLessThan(4);
+  expect(Math.abs(second.y - third.y)).toBeLessThan(4);
+  expect(second.x).toBeGreaterThan(first.x + first.width * 0.5);
+  expect(third.x).toBeGreaterThan(second.x + second.width * 0.5);
+  expect(fourth.y).toBeGreaterThan(first.y + first.height * 0.5);
+  for (const square of [first, second, third]) {
+    expect(Math.abs(square.width - square.height)).toBeLessThan(8);
+  }
+
   const freeSlot = page.getByRole("button", { name: /Свободно/ }).first();
   await expect(freeSlot).toBeEnabled();
+  expect(await frameIsGreen(freeSlot)).toBe(false);
+  await freeSlot.hover();
+  expect(await frameIsGreen(freeSlot)).toBe(true);
   const slotLabel = (await freeSlot.innerText())
     .replace(/Свободно/g, "")
     .replace(/\s+/g, " ")
