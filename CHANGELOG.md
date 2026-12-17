@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.1](https://github.com/XeMyJI/ai-for-developers-project-386/compare/calendar-v1.1.0...calendar-v1.1.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **web:** style the time zone line and favicon ([f314c5a](https://github.com/XeMyJI/ai-for-developers-project-386/commit/f314c5ac12573db15dc57a956e9bef84048b866b))
+* **web:** style the time zone line and favicon ([709c08c](https://github.com/XeMyJI/ai-for-developers-project-386/commit/709c08c1af06f95fcfbdcd1da7a2abfad746843d))
+
 ## [1.1.0](https://github.com/XeMyJI/ai-for-developers-project-386/compare/calendar-v1.0.0...calendar-v1.1.0) (2026-12-17)
 
 ### Features
