@@ -21,6 +21,17 @@ export function formatSlot(start: string, end: string): string {
   return `${formatTime(start)}–${formatTime(end)}`;
 }
 
+export function formatTimeZone(timeZone: string): string {
+  const offset = new Intl.DateTimeFormat("ru-RU", {
+    timeZone,
+    timeZoneName: "shortOffset",
+  })
+    .formatToParts(new Date())
+    .find((part) => part.type === "timeZoneName")?.value;
+
+  return offset ? `${timeZone} (${offset})` : timeZone;
+}
+
 export function monthTitle(isoDate: string): string {
   return new Intl.DateTimeFormat("ru-RU", {
     timeZone: TIME_ZONE,
